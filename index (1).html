@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="tri">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Samvidhan Saar — SSC/NTPC Polity &amp; GK Hub</title>
+<style>
+:root{
+  --saffron:#FF6F1F; --green:#0F7A3D; --navy:#0B1F3A; --chakra:#1F4FA3;
+  --bg:#F7F5F0; --card:#FFFFFF; --text:#15202B; --muted:#5b6672; --border:#e4e0d6;
+  --accent:var(--saffron); --accent2:var(--green);
+  --imp-bg:#FFF3E0; --imp-border:#FF6F1F;
+}
+html[data-theme="dark"]{ --bg:#0E1420; --card:#17202F; --text:#EAEFF5; --muted:#9aa7b6; --border:#2a3446; --imp-bg:#2a2210; --imp-border:#FFB74D; }
+html[data-theme="mint"]{ --bg:#EAF7F0; --card:#ffffff; --text:#13342a; --muted:#4e6b61; --border:#cfe9db; --accent:#0F7A3D; --accent2:#1F4FA3; --imp-bg:#DCF5E6; --imp-border:#0F7A3D; }
+*{box-sizing:border-box;}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'Segoe UI',system-ui,-apple-system,sans-serif;transition:background .3s,color .3s;}
+h1,h2,h3{font-family:Georgia,'Times New Roman',serif;}
+header{background:linear-gradient(135deg,var(--navy),var(--chakra));color:#fff;padding:22px 18px;position:relative;overflow:hidden;}
+header::after{content:"";position:absolute;right:-40px;top:-40px;width:180px;height:180px;border-radius:50%;border:14px solid rgba(255,255,255,.08);}
+.bar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;max-width:1150px;margin:0 auto;}
+.brand{display:flex;align-items:center;gap:12px;}
+.chakra{width:44px;height:44px;border-radius:50%;border:3px solid var(--saffron);display:flex;align-items:center;justify-content:center;font-size:22px;}
+.brand h1{margin:0;font-size:1.5rem;}
+.brand p{margin:2px 0 0;font-size:.82rem;opacity:.85;}
+.stripe{height:6px;background:linear-gradient(90deg,var(--saffron),#fff 50%,var(--green));}
+.themebtns button{border:1px solid rgba(255,255,255,.5);background:rgba(255,255,255,.08);color:#fff;padding:6px 10px;border-radius:20px;cursor:pointer;font-size:.78rem;margin-left:6px;}
+.themebtns button:hover{background:rgba(255,255,255,.22);}
+nav{position:sticky;top:0;background:var(--card);border-bottom:1px solid var(--border);display:flex;gap:4px;flex-wrap:wrap;padding:8px 14px;z-index:10;max-width:1150px;margin:0 auto;}
+nav button{border:none;background:transparent;color:var(--muted);font-weight:600;padding:9px 14px;border-radius:8px 8px 0 0;cursor:pointer;font-size:.9rem;}
+nav button.active{color:var(--accent);border-bottom:3px solid var(--accent);background:var(--imp-bg);}
+main{max-width:1150px;margin:0 auto;padding:18px 14px 60px;}
+section{display:none;animation:fade .25s ease;}
+section.active{display:block;}
+@keyframes fade{from{opacity:0;transform:translateY(6px);}to{opacity:1;transform:translateY(0);}}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px;}
+input[type=search]{flex:1;min-width:220px;padding:10px 14px;border-radius:10px;border:1px solid var(--border);background:var(--card);color:var(--text);font-size:.95rem;}
+select{padding:10px;border-radius:10px;border:1px solid var(--border);background:var(--card);color:var(--text);}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px;}
+.card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:14px 16px;position:relative;}
+.card.imp{background:var(--imp-bg);border-color:var(--imp-border);}
+.tag{display:inline-block;font-size:.7rem;font-weight:700;background:var(--accent2);color:#fff;padding:2px 8px;border-radius:12px;margin-bottom:6px;}
+.star{position:absolute;top:10px;right:12px;color:var(--imp-border);font-size:1.05rem;}
+.num{font-weight:800;color:var(--accent);font-size:1.1rem;margin-right:6px;}
+.card h3{margin:4px 0 6px;font-size:1rem;}
+.card p{margin:0;font-size:.88rem;color:var(--muted);line-height:1.4;}
+table{width:100%;border-collapse:collapse;background:var(--card);border-radius:10px;overflow:hidden;font-size:.9rem;}
+th,td{padding:10px 12px;border-bottom:1px solid var(--border);text-align:left;vertical-align:top;}
+th{background:var(--navy);color:#fff;}
+tr:hover td{background:var(--imp-bg);}
+.legend{font-size:.8rem;color:var(--muted);margin-bottom:10px;}
+.legend span{color:var(--imp-border);font-weight:700;}
+.diagram{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:16px;margin-bottom:18px;}
+.diagram h3{margin-top:0;}
+svg text{fill:var(--text);font-family:inherit;}
+.flow{display:flex;flex-direction:column;align-items:center;gap:0;}
+.flowrow{display:flex;gap:18px;flex-wrap:wrap;justify-content:center;margin:6px 0;}
+.fbox{background:var(--accent2);color:#fff;padding:8px 14px;border-radius:8px;font-size:.82rem;font-weight:600;min-width:120px;text-align:center;}
+.fbox.root{background:var(--navy);}
+.fbox.sec{background:var(--accent);}
+.vline{width:2px;height:16px;background:var(--border);}
+footer{text-align:center;padding:24px;color:var(--muted);font-size:.8rem;border-top:1px solid var(--border);}
+.note{font-size:.85rem;background:var(--imp-bg);border:1px dashed var(--imp-border);padding:10px 14px;border-radius:10px;margin-bottom:14px;}
+</style>
+</head>
+<body>
+<header>
+ <div class="bar">
+   <div class="brand">
+     <div class="chakra">🛞</div>
+     <div><h1>Samvidhan Saar</h1><p>Indian Polity &amp; GK Hub — SSC CGL/CHSL/MTS · RRB NTPC</p></div>
+   </div>
+   <div class="themebtns">
+     <button onclick="setTheme('tri')">Tricolor</button>
+     <button onclick="setTheme('dark')">Dark</button>
+     <button onclick="setTheme('mint')">Mint</button>
+   </div>
+ </div>
+</header>
+<div class="stripe"></div>
+<nav id="tabs"></nav>
+<main id="main"></main>
+<footer>Built for exam revision · ⭐ marks the most frequently asked items · Data is a curated high-yield set, not the full bare act.</footer>
+
+<script>
+function setTheme(t){document.documentElement.setAttribute('data-theme',t);localStorage.setItem('theme',t);}
+setTheme(localStorage.getItem('theme')||'tri');
+
+// ---------- DATA ----------
+// Articles: [number, title, detail, part, important]
+const ART=[
+["1","Name & territory of India","India, that is Bharat, a Union of States.","Union & Territory",1],
+["2","Admission of new states","Parliament may admit/establish new states.","Union & Territory",0],
+["3","Formation/alteration of states","Parliament can form new states, alter boundaries/names by law.","Union & Territory",1],
+["5-11","Citizenship","Citizenship at commencement (1950); migration, foreign citizenship clauses; Parliament may regulate by law (Citizenship Act 1955).","Citizenship",1],
+["12","Definition of 'State'","Defines State for Part III — Govt/Parliament/local & other authorities.","Fundamental Rights",0],
+["13","Laws inconsistent with FR","Laws violating Fundamental Rights are void.","Fundamental Rights",1],
+["14","Equality before law","Equality before law & equal protection of laws.","Fundamental Rights",1],
+["15","Prohibition of discrimination","No discrimination on religion, race, caste, sex, place of birth.","Fundamental Rights",1],
+["16","Equality in public employment","Equal opportunity in govt jobs; allows reservation.","Fundamental Rights",1],
+["17","Abolition of Untouchability","Untouchability abolished; practice is a punishable offence.","Fundamental Rights",1],
+["18","Abolition of titles","State cannot confer titles (except military/academic).","Fundamental Rights",1],
+["19","Protection of 6 freedoms","Speech, assembly, association, movement, residence, profession.","Fundamental Rights",1],
+["20","Protection vs conviction","No ex-post-facto law, double jeopardy or self-incrimination.","Fundamental Rights",1],
+["21","Right to life & liberty","No person deprived of life/liberty except by procedure of law.","Fundamental Rights",1],
+["21A","Right to Education","Free & compulsory education, age 6-14 (86th Amendment, 2002).","Fundamental Rights",1],
+["22","Protection in arrest/detention","Rights on arrest; preventive detention safeguards.","Fundamental Rights",1],
+["23","Prohibition of human trafficking","Bans traffic in humans & forced labour (begar).","Fundamental Rights",1],
+["24","Prohibition of child labour","No child below 14 in factory/mine/hazardous work.","Fundamental Rights",1],
+["25-28","Freedom of Religion","Freedom of conscience & free profession/practice/propagation.","Fundamental Rights",1],
+["29-30","Cultural & Educational Rights","Protects minority language/culture; right to run institutions.","Fundamental Rights",0],
+["32","Right to Constitutional Remedies","Right to move SC for enforcement of FRs — 'heart & soul' (Dr. Ambedkar).","Fundamental Rights",1],
+["33","Powers re: armed forces","Parliament can restrict FRs for armed/police forces.","Fundamental Rights",0],
+["36-51","Directive Principles (DPSP)","Non-justiciable welfare guidelines: Art 39(equal pay), 39A(free legal aid), 40(panchayats), 44(Uniform Civil Code), 45(early childhood care), 48A(environment), 50(separate judiciary).","DPSP",1],
+["51A","Fundamental Duties","11 duties of citizens (added 42nd Amdt 1976; 11th added 2002).","Fundamental Duties",1],
+["52","The President of India","President is head of the Union Executive.","Union",1],
+["54","Election of President","Elected by an electoral college (MPs + MLAs).","Union",0],
+["56","Term of President's office","5 years, eligible for re-election.","Union",0],
+["61","Impeachment of President","For violation of the Constitution, by Parliament.","Union",0],
+["63-64","Vice-President","VP is ex-officio Chairman of Rajya Sabha.","Union",0],
+["72","Pardoning power of President","Pardon, reprieve, respite, remission of punishment.","Union",1],
+["74","Council of Ministers","Aids & advises the President (binding advice).","Union",1],
+["75","Appointment of PM & Ministers","PM appointed by President; CoM collectively responsible to Lok Sabha.","Union",1],
+["76","Attorney General of India","Government's chief legal adviser.","Union",0],
+["79-122","Parliament","79 constitution; 80 Rajya Sabha; 81 Lok Sabha; 110 Money Bill; 112 Budget (Annual Financial Statement); 123 President's Ordinance power.","Union",1],
+["124","Supreme Court established","Apex court of India, seat in Delhi.","Judiciary",1],
+["131","Original jurisdiction of SC","Disputes between Union-States or States inter-se.","Judiciary",0],
+["136","Special Leave to Appeal","SC's discretionary power to hear any appeal.","Judiciary",1],
+["141","Law declared by SC binds all","Precedent value — binding on all courts in India.","Judiciary",1],
+["143","Advisory jurisdiction of SC","President may refer questions of law to SC.","Judiciary",0],
+["148-151","CAG of India","Comptroller & Auditor General audits govt accounts.","Finance",1],
+["153-167","Governor & State Executive","Governor is head of state; 163 council of ministers aids Governor.","States",1],
+["168-212","State Legislature","Structure, sessions, speaker, bills of state assemblies.","States",0],
+["214-231","High Courts","214 HC for each state; 226 HC writ power (broader than Art 32).","Judiciary",1],
+["233","Appointment of district judges","Governor appoints in consultation with HC.","Judiciary",0],
+["239-239AA","Union Territories","Administration of UTs; special provisions for Delhi (NCT).","Union Territories",0],
+["243","Panchayats (73rd Amdt, 1992)","Gram Sabha, 3-tier Panchayati Raj, reservation (243D).","Panchayats",1],
+["243P-ZG","Municipalities (74th Amdt, 1992)","Urban local self-government — Nagar Palikas/Nigams.","Municipalities",1],
+["244","Scheduled & Tribal Areas","Governed under Fifth Schedule (states) & Sixth Schedule (NE states).","Scheduled Areas",0],
+["245-246","Distribution of legislative powers","Union/State/Concurrent Lists — Seventh Schedule.","Centre-State",1],
+["249","Parliament legislates on State List","In national interest, on Rajya Sabha resolution (2/3 majority).","Centre-State",0],
+["262","Inter-State river water disputes","Parliament may adjudicate by law.","Centre-State",1],
+["263","Inter-State Council","Coordination between states & Centre.","Centre-State",0],
+["265","No taxation without law","Tax can be levied/collected only by authority of law.","Finance",0],
+["280","Finance Commission","Recommends tax devolution between Union & States, every 5 yrs.","Finance",1],
+["312","All-India Services","IAS, IPS, IFoS common to Union & States.","Services",0],
+["315-323","UPSC/SPSC","Union & State Public Service Commissions.","Services",1],
+["324","Election Commission of India","Superintendence, direction & control of elections.","Elections",1],
+["325-326","Electoral rolls & adult suffrage","One general electoral roll; voting age 18 (61st Amdt, 1988).","Elections",1],
+["330-342","Reservation provisions","SC/ST seat reservation in Lok Sabha/Assemblies; 338/338A Commissions for SC/ST.","Special Provisions",1],
+["343","Official Language","Hindi in Devanagari script is the Union's official language.","Official Language",1],
+["352","National Emergency","President proclaims on war/external aggression/armed rebellion.","Emergency",1],
+["356","President's Rule","Imposed on failure of constitutional machinery in a state.","Emergency",1],
+["360","Financial Emergency","Proclaimed when financial stability of India is threatened (never used).","Emergency",1],
+["368","Amendment of Constitution","Procedure for amendment — simple majority/special majority/+state ratification.","Amendment",1],
+["370","Special status to J&K","Abrogated on 5 Aug 2019; J&K reorganised into 2 UTs.","Special Provisions",1],
+["371","Special provisions for states","Maharashtra, Gujarat, NE states, Sikkim, Karnataka, Goa, AP get special clauses.","Special Provisions",0],
+["395","Repeals","Repealed Indian Independence Act 1947 & Govt of India Act 1935.","Final",0]
+];
+
+// Schedules: [no, title]
+const SCH=[
+["1","States & Union Territories — names & territorial extent."],
+["2","Salaries/allowances/privileges of President, Governors, Speaker, Judges, CAG."],
+["3","Forms of Oaths & Affirmations for various offices."],
+["4","Allocation of seats to States/UTs in the Rajya Sabha."],
+["5","Administration & control of Scheduled Areas & Scheduled Tribes."],
+["6","Administration of tribal areas in Assam, Meghalaya, Tripura, Mizoram."],
+["7","Union List, State List & Concurrent List (legislative subjects)."],
+["8","22 Official Languages recognised by the Constitution."],
+["9","Protects certain laws (mainly land reform) from judicial review (added 1st Amdt, 1951)."],
+["10","Provisions re: disqualification on grounds of defection (Anti-Defection Law, 52nd Amdt 1985)."],
+["11","Powers, authority & responsibilities of Panchayats (29 subjects) — 73rd Amdt."],
+["12","Powers, authority & responsibilities of Municipalities (18 subjects) — 74th Amdt."]
+];
+
+// Amendments: [no, year, highlight]
+const AMD=[
+["1st","1951","Added Ninth Schedule; curbed freedom of speech exceptions; land reform protection."],
+["7th","1956","Reorganised states on linguistic basis (States Reorganisation)."],
+["24th","1971","Parliament's power to amend any part of Constitution incl. Fundamental Rights."],
+["26th","1971","Abolished Privy Purses of former princely rulers."],
+["42nd","1976","'Mini Constitution' — added Preamble words Socialist/Secular/Integrity; Fundamental Duties; DPSP primacy."],
+["44th","1978","Right to Property removed as FR (made a legal right, Art 300A); safeguards vs Emergency misuse."],
+["52nd","1985","Anti-Defection Law — Tenth Schedule."],
+["61st","1989","Reduced voting age from 21 to 18 years."],
+["73rd","1992","Panchayati Raj institutions given constitutional status."],
+["74th","1992","Urban local bodies (Municipalities) given constitutional status."],
+["86th","2002","Right to Education (Art 21A) & Fundamental Duty to educate child (Art 51A-k)."],
+["101st","2016","Introduced Goods & Services Tax (GST)."],
+["103rd","2019","10% EWS reservation for economically weaker sections."],
+["104th","2020","Extended SC/ST reservation by 10 yrs; removed Anglo-Indian nomination."]
+];
+
+// Constitutional/Statutory bodies: [name, article/basis, function]
+const BODY=[
+["Election Commission of India","Art 324","Conducts free & fair elections to Parliament, State legislatures, President & VP."],
+["Union Public Service Commission","Art 315-323","Recruitment to All-India & Central Civil Services (Statutory: State PSCs)."],
+["Comptroller & Auditor General","Art 148-151","Audits all receipts & expenditure of Union and State governments."],
+["Finance Commission","Art 280","Recommends sharing of tax revenue between Centre and States."],
+["National Commission for SC","Art 338","Safeguards interests of Scheduled Castes."],
+["National Commission for ST","Art 338A","Safeguards interests of Scheduled Tribes."],
+["National Commission for BCs","Art 338B (102nd Amdt 2018)","Constitutional status for Other Backward Classes commission."],
+["NITI Aayog","Cabinet resolution, 2015","Replaced Planning Commission; policy think-tank for Centre & States."],
+["Attorney General of India","Art 76","Chief law officer, highest legal advisor to Government of India."],
+["Inter-State Council","Art 263","Resolves disputes/co-ordinates policy between States & Centre."]
+];
+
+// Schemes: [name, year, ministry, purpose]
+const SCHEME=[
+["Pradhan Mantri Jan Dhan Yojana","2014","Finance","Universal access to banking — zero-balance accounts for the unbanked."],
+["Swachh Bharat Mission","2014","Housing & Urban Affairs / Jal Shakti","Clean India — sanitation, toilets, waste management."],
+["Make in India","2014","Commerce & Industry","Boost manufacturing, investment & exports."],
+["Digital India","2015","Electronics & IT","Digital infrastructure, services & literacy."],
+["Pradhan Mantri Fasal Bima Yojana","2016","Agriculture","Crop insurance against natural calamities."],
+["Pradhan Mantri Awas Yojana","2015","Housing & Urban Affairs","'Housing for All' — affordable housing by 2022/beyond."],
+["Ayushman Bharat (PM-JAY)","2018","Health & Family Welfare","₹5 lakh/family health cover; world's largest health assurance scheme."],
+["PM-KISAN","2019","Agriculture","₹6,000/year direct income support to farmers."],
+["Beti Bachao Beti Padhao","2015","Women & Child Dev.","Prevent gender-biased sex selection; girl child welfare & education."],
+["Skill India Mission","2015","Skill Development","Vocational training to boost employability."],
+["Startup India","2016","Commerce & Industry","Promotes entrepreneurship & innovation ecosystem."],
+["Ujjwala Yojana","2016","Petroleum & Natural Gas","Free LPG connections to BPL households."],
+["Atal Pension Yojana","2015","Finance","Pension scheme for unorganised sector workers."],
+["MGNREGA","2005","Rural Development","Legal guarantee of 100 days wage employment/yr in rural areas."],
+["National Education Policy (NEP)","2020","Education","5+3+3+4 structure; multidisciplinary, multiple entry-exit higher ed."]
+];
+
+// Laws: [name, year, note]
+const LAW=[
+["Right to Information Act","2005","Empowers citizens to seek information from public authorities."],
+["Right to Education Act","2009","Free & compulsory education for children aged 6-14 (gives effect to Art 21A)."],
+["Protection of Children from Sexual Offences (POCSO) Act","2012","Protects minors from sexual abuse & exploitation."],
+["Consumer Protection Act","2019","Consumer rights, e-commerce & product liability; replaced 1986 Act."],
+["GST Act","2017","'One Nation One Tax' — subsumed VAT/excise/service tax (101st Amdt)."],
+["Citizenship (Amendment) Act","2019","Fast-track citizenship to persecuted minorities from Pak/Bangladesh/Afghanistan (pre-2015)."],
+["Triple Talaq Act (Muslim Women Act)","2019","Criminalises instant triple talaq (talaq-e-biddat)."],
+["Bharatiya Nyaya Sanhita","2023","Replaced the Indian Penal Code (IPC), 1860."],
+["Bharatiya Nagarik Suraksha Sanhita","2023","Replaced the Code of Criminal Procedure (CrPC), 1973."],
+["Bharatiya Sakshya Adhiniyam","2023","Replaced the Indian Evidence Act, 1872."]
+];
+
+// ---------- RENDER ----------
+const TABS=[
+ ["articles","Articles"],["schedules","Schedules"],["amendments","Amendments"],
+ ["bodies","Constitutional Bodies"],["schemes","Govt Schemes"],["laws","Key Laws"],["diagrams","Diagrams"]
+];
+document.getElementById('tabs').innerHTML = TABS.map((t,i)=>`<button data-t="${t[0]}" class="${i==0?'active':''}" onclick="show('${t[0]}')">${t[1]}</button>`).join('');
+
+function card(num,title,desc,part,imp){
+ return `<div class="card ${imp?'imp':''}">${imp?'<span class="star">⭐</span>':''}
+ <span class="tag">${part}</span>
+ <h3><span class="num">Art. ${num}</span>${title}</h3><p>${desc}</p></div>`;
+}
+function renderArticles(filter=''){
+ const f=filter.toLowerCase();
+ const rows=ART.filter(a=>!f||a.join(' ').toLowerCase().includes(f));
+ document.getElementById('artGrid').innerHTML = rows.map(a=>card(a[0],a[1],a[2],a[3],a[4])).join('') || '<p>No matches — try another keyword.</p>';
+}
+function table(headers,rows){
+ return `<table><thead><tr>${headers.map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>${rows}</tbody></table>`;
+}
+
+function renderAll(){
+ document.getElementById('main').innerHTML = `
+ <section id="s-articles" class="active">
+   <div class="legend">⭐ = most frequently asked in SSC/NTPC exams. Browse ${ART.length} high-yield article groups covering every Part of the Constitution.</div>
+   <div class="toolbar"><input type="search" id="search" placeholder="Search by article number, topic or keyword..." oninput="renderArticles(this.value)"></div>
+   <div class="grid" id="artGrid"></div>
+ </section>
+ <section id="s-schedules">
+   <div class="note">All 12 Schedules of the Constitution — frequently asked as "match the schedule" questions.</div>
+   ${table(['Schedule','Contents'], SCH.map(s=>`<tr><td><b>${s[0]}</b></td><td>${s[1]}</td></tr>`).join(''))}
+ </section>
+ <section id="s-amendments">
+   <div class="note">Landmark Constitutional Amendments — number, year & what changed.</div>
+   ${table(['Amendment','Year','Key Change'], AMD.map(a=>`<tr><td><b>${a[0]}</b></td><td>${a[1]}</td><td>${a[2]}</td></tr>`).join(''))}
+ </section>
+ <section id="s-bodies">
+   <div class="note">Constitutional & statutory bodies — basis article and core function.</div>
+   ${table(['Body','Basis','Function'], BODY.map(b=>`<tr><td><b>${b[0]}</b></td><td>${b[1]}</td><td>${b[2]}</td></tr>`).join(''))}
+ </section>
+ <section id="s-schemes">
+   <div class="note">Flagship Central Government schemes — launch year, ministry, purpose.</div>
+   ${table(['Scheme','Year','Ministry','Purpose'], SCHEME.map(s=>`<tr><td><b>${s[0]}</b></td><td>${s[1]}</td><td>${s[2]}</td><td>${s[3]}</td></tr>`).join(''))}
+ </section>
+ <section id="s-laws">
+   <div class="note">Important Acts & recent legal reforms.</div>
+   ${table(['Law','Year','Note'], LAW.map(l=>`<tr><td><b>${l[0]}</b></td><td>${l[1]}</td><td>${l[2]}</td></tr>`).join(''))}
+ </section>
+ <section id="s-diagrams">
+   <div class="diagram">
+     <h3>Structure of the Constitution</h3>
+     <div class="flow">
+       <div class="fbox root">Preamble</div><div class="vline"></div>
+       <div class="flowrow">
+         <div class="fbox sec">22 Parts (Art. 1–395)</div>
+         <div class="fbox sec">12 Schedules</div>
+         <div class="fbox sec">105+ Amendments</div>
+       </div>
+       <div class="vline"></div>
+       <div class="flowrow">
+         <div class="fbox">Fundamental Rights (Part III)</div>
+         <div class="fbox">DPSP (Part IV)</div>
+         <div class="fbox">Fundamental Duties (Part IVA)</div>
+       </div>
+     </div>
+   </div>
+   <div class="diagram">
+     <h3>Government Structure (Union)</h3>
+     <div class="flow">
+       <div class="fbox root">President (Art. 52)</div><div class="vline"></div>
+       <div class="flowrow">
+         <div class="fbox sec">Executive<br>PM + Council of Ministers (Art. 74-75)</div>
+         <div class="fbox sec">Legislature<br>Parliament: Lok Sabha + Rajya Sabha (Art. 79)</div>
+         <div class="fbox sec">Judiciary<br>Supreme Court (Art. 124)</div>
+       </div>
+       <div class="vline"></div>
+       <div class="flowrow">
+         <div class="fbox">Ministries & Departments</div>
+         <div class="fbox">Lok Sabha: 543 seats · Rajya Sabha: 245 seats</div>
+         <div class="fbox">High Courts (Art. 214) → District Courts</div>
+       </div>
+     </div>
+   </div>
+   <div class="diagram">
+     <h3>Amendment Procedure (Art. 368) — flow</h3>
+     <div class="flow">
+       <div class="fbox root">Bill introduced in either House</div><div class="vline"></div>
+       <div class="fbox sec">Passed by special majority in each House</div><div class="vline"></div>
+       <div class="flowrow">
+         <div class="fbox">Simple majority topics<br>(new states, UTs)</div>
+         <div class="fbox">Special majority topics<br>(Fundamental Rights, DPSP)</div>
+         <div class="fbox">+ Ratification by ½ states<br>(federal structure, Art. 368 itself)</div>
+       </div>
+       <div class="vline"></div>
+       <div class="fbox root">President's Assent → Amendment enacted</div>
+     </div>
+   </div>
+ </section>`;
+ renderArticles();
+}
+function show(id){
+ document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.t===id));
+ document.querySelectorAll('main section').forEach(s=>s.classList.remove('active'));
+ document.getElementById('s-'+id).classList.add('active');
+}
+renderAll();
+</script>
+</body>
+</html>
